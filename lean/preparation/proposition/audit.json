@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "k 为 0 或 1 时不在窗口内。偶数保留 k=n/2，奇数保留 k=⌊n/2⌋。例如 n=9 时窗口为 2、3、4。",
+      "clause": "nontrivial-indices",
+      "conclusion": "冻结文件第 5 行遍历从 2 到 ⌊n/2⌋ 的所有下标，并把这些下标对应的公因数作为取最小值的输入。",
+      "definitions": "原刊的 j 对应冻结稿的 k。整数条件 1<j≤n/2 对应自然数条件 1<k∧k≤n/2，其中自然数除法取下整。",
+      "dependencies": "此对应只用整数下标、Lean 自然数的截断除法和窗口不等式。二项式系数在本窗口内有标准含义。",
+      "hypotheses": "合数为大于 1 的非素整数。满足 1<j 的整数自动是自然数，因而约束后的整数和自然数窗口一致。",
+      "nonvacuity": "任一合数 n 至少为 4，k=2 始终合法。最小合数 n=4 时窗口恰有这一个下标。",
+      "quantifiers": "对每个参与取最小值的合数 n，集合成员必须由至少一个整数下标 k 见证。整个允许窗口内的下标都可作见证。",
+      "scope_and_credit": "印本第 98 页式（6）前的 f 定义对应冻结稿第 5、15、33、39 行及 Target.lean 第 5 行。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "相同的公因数可以由多个下标给出，集合去重不改变最小值。n=4 时唯一一项为 gcd(4,6)=2。",
+      "clause": "minimum-binomial-gcd",
+      "conclusion": "自然数非空有限集合的 sInf 是实际达到的最小值，恰好等于原刊 f(n) 的数值。",
+      "definitions": "Nat.gcd n (n.choose k) 是 n 与二项式系数的最大公因数。sInf 作用在这些最大公因数构成的自然数集合。",
+      "dependencies": "依赖 Mathlib 中自然数的 sInf、Nat.gcd 和 Nat.choose 的标准语义。阅读了冻结表达式及固定上游的同形定义。",
+      "hypotheses": "自然数 n 为合数时，允许窗口有限且非空。每个入集合的 m 都等于某个合法下标的最大公因数。",
+      "nonvacuity": "对每个合数，k=2 提供具体成员 Nat.gcd n (n.choose 2)，因此不涉及空集的下确界约定。",
+      "quantifiers": "固定 n 后，为每个允许的 k 计算一个公因数，先取得这些公因数的完整集合，再对该集合取最小值。",
+      "scope_and_credit": "原刊第 98 页式（6）前给出 f。冻结稿第 5、33 行和 Target.lean 第 4–5 行保留先求 gcd 再在下标上取最小值的顺序。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "0 和 1 由 1<n 排除。2、3 及其他所有素数由 ¬ n.Prime 排除。n=4 是首个进入判断的合数。",
+      "clause": "composite-domain",
+      "conclusion": "所有且仅有原刊范围内的整数可进入严格不等式的判断。两方向均保留相同的合数域。",
+      "definitions": "两种语言都把合数定义为大于 1 的非素整数。自然数谓词 ¬ n.Prime ∧ 1 < n 逐项实现这两个条件。",
+      "dependencies": "对应依赖 Nat.Prime 对自然数素性的通常定义。n>1 时，正整数的素性等同于它视为自然数的素性。",
+      "hypotheses": "原刊第 99 页式（8）所在段以 “Let n be composite.” 开头。这个域限制覆盖后续严格比较和无穷性。",
+      "nonvacuity": "合数域有实际元素。n=4 进入判断且在严格比较处取等被排除，n=30 同时满足合数与严格比较。",
+      "quantifiers": "式（8）的无穷性集合只从合数中取见证。Lean 对每个候选自然数同时要求非素性和 1<n。",
+      "scope_and_credit": "印本第 99 页式（8）上方段首规定合数。冻结稿第 5、7、15、33、35、39 行和 Target.lean 第 6 行均体现。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "对素数 p，f(p²)=p 恰好取等，必须排除。n=30 时 f(30)=6，平方 36 严格大于 30。",
+      "clause": "strict-square-root",
+      "conclusion": "由严格单调性，f(n)>√n 等价于 (f(n))²>n。冻结命题逐值保持原刊式（8）的真值。",
+      "definitions": "将 f(n) 和 n 视为非负实数时，平方在非负半轴严格递增，且 (√n)²=n。自然数的乘方及序在此与实数一致。",
+      "dependencies": "只需非负平方的严格单调性与兼容自然数乘方的序嵌入。冻结表达式可直接在自然数中陈述。",
+      "hypotheses": "f(n) 是自然数，故非负。n 是正合数，故其平方根为非负实数。两个方向的平方比较均适用。",
+      "nonvacuity": "原刊给出的 n=30 可通过计算窗口内公因数核验严格性。固定 Palomar 证明提供无上界的正例。",
+      "quantifiers": "每个合数 n 分别与自己的平方根比较，比较左侧是固定该 n 后求得的最小公因数。",
+      "scope_and_credit": "严格符号来自印本第 99 页式（8），冻结稿第 7、35 行及 Target.lean 第 6 行对应。Palomar Main.lean 第 39–51 行证严格方向。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "有限多个严格正例无法推出集合无限。只有达到平方根的素数平方无穷族也无法满足这里的集合谓词。",
+      "clause": "infinitude",
+      "conclusion": "整个集合的 Infinite 是原问的肯定命题，其否定表达只有有限多个符合条件的合数。双方覆盖相同的完整问题。",
+      "definitions": "Set.Infinite 作用于同时满足合数性和平方严格不等式的 n 的集合。不同的素数三元组必须经所得 n 上的无界性落实为无限样本。",
+      "dependencies": "固定证明使用 Lucas 数位比较、Chebyshev 型素数计数及鸽巢原理，经 gcd_bound、exists_triple 汇合于 parts_ii。",
+      "hypotheses": "冻结命题仅采用原刊的合数域、给定的最小公因数和严格门槛。三素数间距条件是已有证明选取见证的手段。",
+      "nonvacuity": "固定证明对任意 B 取得 p>B 的合适三素数，并证实 n=pqr≥p>B，因而确实得到无上界的合数见证。",
+      "quantifiers": "原刊询问有无穷多个满足条件的 n。对自然数集合，这等价于对每个自然数上界 B 都有一个更大的成员。",
+      "scope_and_credit": "印本第 99 页式（8）举例后的句子提出无穷性。冻结稿第 7、35 行及 Target.lean 第 6 行完整对应。Tresmontant 与 Palomar 的证明覆盖肯定方向。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9063db1508c3e97074a89d86f18d5d2aefb359deb130eb4263db7957949d3afc",
+  "repository": "lean4human/L4H-20261215-012947-8D89-ErdosBinomialGcdExceedsSquareRootInfinitelyOften",
+  "reviewer_operation": "site-review-uQgGfPUO0ktCbn-ElMqVtQ_xk-7YoqNkJ8MMpTnnm08",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "ErSz78 印本第 98 页式（6）前确定 f 的下标、gcd 与最小值，第 99 页式（8）段首确定合数域，式（8）及例子后的原句确定严格平方根和无穷性。冻结稿两语与这些条件逐项相符。集合中每个 Lean 见证都给出原题见证，反向亦然，所以证明冻结命题即回答是，否证即回答否。Palomar v1 的固定 Solution.lean 第 16–25 行展开 f 后恰为该命题，Main.lean 第 24–59 行证明肯定方向。原刊第 99 页例值 f(70)=0 的讹误以及式（7）的素数幂边界不进入式（8）的谓词。",
+  "source_digest": "9d0a970b58c4c6850cf32c444450292e4c76cb5c25351afa9ca331e767355693",
+  "target_id": "proposition"
+}

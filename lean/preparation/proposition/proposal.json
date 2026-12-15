@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The index $k$ is an integer.",
+      "id": "nontrivial-indices",
+      "lean_fragment": "∃ k : ℕ, 1 < k ∧ k ≤ n / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$f(n)=\\min_{2\\le k\\le \\lfloor n/2\\rfloor}\\gcd\\!\\left(n,\\binom{n}{k}\\right)$",
+      "id": "minimum-binomial-gcd",
+      "lean_fragment": "sInf {m : ℕ | ∃ k : ℕ, 1 < k ∧ k ≤ n / 2 ∧ m = Nat.gcd n (n.choose k)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A composite $n$ is an integer with $n>1$ that is not prime, so the minimum is taken over a nonempty set.",
+      "id": "composite-domain",
+      "lean_fragment": "¬ n.Prime ∧ 1 < n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$f(n)>\\sqrt n$",
+      "id": "strict-square-root",
+      "lean_fragment": "(f n) ^ 2 > n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Are there infinitely many composite integers $n$ for which $f(n)>\\sqrt n$?",
+      "id": "infinitude",
+      "lean_fragment": "{n : ℕ | ¬ n.Prime ∧ 1 < n ∧ (f n) ^ 2 > n}.Infinite",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b762898b9c9f8d314e1734875c0459a72f79087a",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition formalizes the full infinitude question. It retains the original index range and expresses the strict square-root comparison by squaring the nonnegative minimum.",
+      "credit": "Paul Erdős and George Szekeres posed the question in print in 1978. Liam Price reported the affirmative argument by GPT 5.6 Sol Pro. Adam Tresmontant wrote an independent elementary proof, and ukniusanqian-alt formalized Tresmontant’s argument.",
+      "motivation": "Every prime square attains the square-root threshold for the minimum binomial gcd. Erdős and Szekeres asked whether the minimum strictly exceeds that threshold for infinitely many composite integers.",
+      "statement": "For a composite integer $n$, let $f(n)=\\min_{2\\le k\\le \\lfloor n/2\\rfloor}\\gcd\\!\\left(n,\\binom{n}{k}\\right)$.\n\nAre there infinitely many composite integers $n$ for which $f(n)>\\sqrt n$?",
+      "title": "Do minimum binomial gcds exceed the square root for infinitely many composite integers? (Erdős Problem 700)"
+    },
+    "zh": {
+      "contribution": "冻结目标把原问完整写成一个 Lean 命题，保留原刊的下标范围，并用非负最小值的平方表达严格平方根比较。",
+      "credit": "Paul Erdős 与 George Szekeres 于 1978 年刊出此问。Liam Price 报告了 GPT 5.6 Sol Pro 给出的肯定解答。Adam Tresmontant 独立写出初等证明，ukniusanqian-alt 将 Tresmontant 的论证形式化。",
+      "motivation": "素数平方的最小二项式公因数恰好达到平方根。Erdős 与 Szekeres 进一步问，有无穷多个合数使这个最小值严格超过平方根吗？",
+      "statement": "对合数 $n$，令 $f(n)=\\min_{2\\le k\\le \\lfloor n/2\\rfloor}\\gcd\\!\\left(n,\\binom{n}{k}\\right)$。\n\n是否有无穷多个合数 $n$ 满足 $f(n)>\\sqrt n$？",
+      "title": "有无穷多个合数与同行二项式系数的最小公因数严格超过其平方根吗？（Erdős 第 700 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-012947-8D89-ErdosBinomialGcdExceedsSquareRootInfinitelyOften",
+  "review_scope": {
+    "boundary_cases": "最小合数为 4。n=4 时 k=2 唯一且 f(4)=2。素数平方恰等于平方根。页 99 所印 f(70)=0 是例值讹误，按定义计算为 10。",
+    "correspondence": {
+      "conclusion": "满足 f(n)>√n 的合数 n 有无穷多个。冻结 Lean 使用等价的严格平方比较。",
+      "correspondence": "冻结稿第 5、7、15、33、35、39 行和 Target.lean 第 3–7 行逐项对应。展开 Palomar 的 f 与冻结命题的局部 f 得到同一集合。",
+      "definitions": "在整数下标 1<k≤n/2 上取 gcd(n, C(n,k)) 的最小值，对应冻结 Target.lean 第 4–5 行的自然数集合下确界。",
+      "hypotheses": "n 为大于 1 的非素整数。每个见证都使用原题的同一二项式行和原刊允许的全部下标。",
+      "reviewer": "site-review-uQgGfPUO0ktCbn-ElMqVtQ_xk-7YoqNkJ8MMpTnnm08",
+      "scope": "本题为印本式（8）和索引 700(b)。原刊第 98 页式（7）至第 99 页开头的等号刻画与素数连乘观察，以及式（9）后逐对数幂最终上界，各有不同的验收谓词。",
+      "source_statement": "Erdős 与 Szekeres，1978 年印本第 99 页式（8）及其例子后的一句。第 98 页式（6）前定义 f。固定 Erdős 索引 #content 第二条重述同一问题。"
+    },
+    "dependencies": "来源审核使用固定原页、冻结稿、同版管理投影和同版 KaTeX 0.19.1。证明覆盖依据 Palomar v1 的登记及固定源码，适用范围为来源与声明静态核对。",
+    "domains": "合数 n 和受限整数下标 k 自然嵌入 ℕ。Lean 的 n / 2 自动取下整。f(n) 在自然数上，平方比较在非负范围有效。",
+    "nonvacuity": "每个合数可取 k=2。原刊 n=30 的严格例子经核算为真。固定 Palomar 证明对每个 B 构造严格满足且大于 B 的合数。",
+    "preparer": "site-publication-b762898b9c9f8d314e1734875c0459a72f79087a",
+    "reviewer": "site-review-uQgGfPUO0ktCbn-ElMqVtQ_xk-7YoqNkJ8MMpTnnm08",
+    "source_sha256": "9d0a970b58c4c6850cf32c444450292e4c76cb5c25351afa9ca331e767355693",
+    "target_digest": "5365b102990f9514634269968efa443ae1e52f7404816c1fa88fc1906db4261e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "George Szekeres"
+    ],
+    "locator": "Printed p. 99, equation (8) and the sentence immediately after its examples. Definition on printed p. 98 before equation (6). 印本第 99 页式（8）及例子之后的一句。定义见第 98 页式（6）之前。",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős and George Szekeres posed the problem. Liam Price reported an affirmative argument produced by GPT 5.6 Sol Pro. Adam Tresmontant independently wrote out an elementary proof. ukniusanqian-alt formalized the latter argument. Erdős 与 Szekeres 提问。Liam Price 报告由 GPT 5.6 Sol Pro 给出的肯定解答。Adam Tresmontant 独立写出初等证明。ukniusanqian-alt 将后者形式化。",
+    "revision": "b762898b9c9f8d314e1734875c0459a72f79087a",
+    "sha256": "9d0a970b58c4c6850cf32c444450292e4c76cb5c25351afa9ca331e767355693"
+  },
+  "source_digest": "9d0a970b58c4c6850cf32c444450292e4c76cb5c25351afa9ca331e767355693",
+  "sources": {
+    "README.md": {
+      "sha256": "9d0a970b58c4c6850cf32c444450292e4c76cb5c25351afa9ca331e767355693"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet f : ℕ → ℕ := fun n =>\n  sInf {m : ℕ | ∃ k : ℕ, 1 < k ∧ k ≤ n / 2 ∧ m = Nat.gcd n (n.choose k)}\n{n : ℕ | ¬ n.Prime ∧ 1 < n ∧ (f n) ^ 2 > n}.Infinite\n)\n",
+    "state": "preparing",
+    "target_digest": "5365b102990f9514634269968efa443ae1e52f7404816c1fa88fc1906db4261e"
+  },
+  "target_id": "proposition"
+}
